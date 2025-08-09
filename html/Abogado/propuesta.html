@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generar Propuesta de Servicio</title>
+  <link rel="stylesheet" href="../../css/Abogado/propuesta.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="../Abogado/gestionar-caso.html" class="back-arrow">←</a>
+      <h1>Generar Propuesta de Servicio</h1>
+    </header>
+
+    <div class="proposal-table">
+      <div class="section">Concepto Principal</div>
+      <input type="text" value="Ejemplo: Registro de Marca "NovaTech"" readonly />
+
+      <div class="section">Detalles del Servicio</div>
+      <textarea placeholder="Describe los servicios incluidos, entregables y plazos estimados..."></textarea>
+
+      <div class="section">Monto de Honorarios (MXN)</div>
+      <input type="text" value="5000" readonly />
+    </div>
+
+    <div class="button-container">
+      <button class="submit-button">Crear y Enviar Propuesta</button>
+    </div>
+  </div>
+
+  <script>
+    const submitButton = document.querySelector('.submit-button');
+
+    if (submitButton) {
+      submitButton.addEventListener('click', (event) => {
+        event.preventDefault(); // Evita que el formulario se envíe (si lo hubiera)
+        
+        // Simulación de envío
+        submitButton.textContent = 'Enviando...';
+        submitButton.disabled = true;
+        
+        // Espera 1.5 segundos para simular una carga
+        setTimeout(() => {
+          submitButton.textContent = 'Crear y Enviar Propuesta';
+          submitButton.disabled = false;
+          alert('¡Propuesta enviada al cliente con éxito!');
+          
+          // Opcional: Redirigir al abogado de vuelta al dashboard del caso
+          // window.location.href = 'gestionar-caso.html';
+        }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>

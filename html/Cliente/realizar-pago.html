@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lexium - Realizar Pago</title>
+  <link rel="stylesheet" href="../../css/Cliente/realizar-pago.css" />
+</head>
+<body>
+  <a href="../../html/Cliente/firma.html" class="back-link">
+    <div class="back">← Regresar</div>
+  </a>
+
+  <div class="payment-card">
+    <h2>Realizar Pago</h2>
+
+    <div class="payment-wrapper">
+      <!-- Columna Izquierda: Detalles del Pago y Formulario -->
+      <div class="payment-details">
+        <h3>Detalles de pago</h3>
+        <div class="card-icons">
+          <span>VISA</span> <span>Mastercard</span> <span>AMEX</span>
+        </div>
+        <form action="recibo.html"> <!-- El action te lleva a la pantalla de recibo -->
+          <label for="card-number">Número de tarjeta</label>
+          <input type="text" id="card-number" placeholder="•••• •••• •••• ••••" />
+
+          <label for="card-name">Nombre en la tarjeta</label>
+          <input type="text" id="card-name" placeholder="Juan Perez" />
+
+          <div class="row">
+            <div>
+              <label for="expiry">Expiración</label>
+              <input type="text" id="expiry" placeholder="MM / AA" />
+            </div>
+            <div>
+              <label for="cvv">CVV</label>
+              <input type="text" id="cvv" placeholder="•••" />
+            </div>
+          </div>
+
+          <div class="checkbox">
+            <input type="checkbox" id="save-card" />
+            <label for="save-card">Guardar tarjeta para futuros pagos</label>
+          </div>
+
+          <!-- Este botón ahora es de tipo submit -->
+          <button type="submit" class="pay-button">Pagar $5,800.00 MXN</button>
+        </form>
+      </div>
+
+      <!-- Columna Derecha: Resumen del Pedido -->
+      <div class="order-summary">
+        <h3>Resumen del pedido</h3>
+        <div class="summary-item">
+          <span>Honorarios de registro</span>
+          <span>$5,000.00</span>
+        </div>
+        <div class="summary-item">
+          <span>IVA (16%)</span>
+          <span>$800.00</span>
+        </div>
+        <hr />
+        <div class="summary-item total">
+          <span>Total</span>
+          <span>$5,800.00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="security-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+      <span>Pago 100% seguro y encriptado</span>
+    </div>
+  </div>
+</body>
+</html>

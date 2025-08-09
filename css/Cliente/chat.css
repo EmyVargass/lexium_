@@ -1,0 +1,220 @@
+/* ==========================================================================
+   LEXIUM - PÁGINA DE CHAT v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reescrito para una interfaz de mensajería profesional,
+                intuitiva y alineada con la marca.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  --accent-light-bg: rgba(0, 184, 123, 0.08);
+
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-s: 8px;
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- 2. COLUMNA IZQUIERDA (NAVEGACIÓN) --- */
+.column-left {
+  background-color: var(--primary);
+  width: 240px;
+  padding: var(--spacing-l) var(--spacing-m);
+  color: var(--bg-white);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: var(--spacing-l);
+  color: var(--bg-white);
+}
+.logo span { color: orange !important; } /* Respeta el estilo del HTML */
+
+.column-left nav { display: flex; flex-direction: column; gap: var(--spacing-s); }
+.column-left nav a {
+  text-decoration: none;
+  color: var(--bg-white);
+  padding: 12px var(--spacing-m);
+  border-radius: var(--border-radius);
+  transition: background-color 0.2s ease;
+}
+.column-left nav a:hover { background-color: rgba(255, 255, 255, 0.1); }
+.column-left nav a.active { background-color: var(--accent); font-weight: 600; }
+
+/* --- 3. COLUMNA CENTRAL (LISTA DE CHATS) --- */
+.column-center {
+  flex-basis: 320px;
+  flex-shrink: 0;
+  background-color: var(--bg-white);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+.column-center h2 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 1.5rem;
+  padding: var(--spacing-l) var(--spacing-l) var(--spacing-m);
+}
+
+.chat-preview {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-m) var(--spacing-l);
+  gap: var(--spacing-m);
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s ease;
+}
+.chat-preview:hover { background-color: var(--bg-light); }
+.chat-preview.active {
+  background-color: var(--accent-light-bg);
+  border-left-color: var(--accent);
+}
+.chat-preview .icon {
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background-color: var(--bg-light);
+  display: grid; place-items: center; font-size: 1.5rem;
+}
+.chat-preview .text { flex-grow: 1; overflow: hidden; }
+.chat-preview .text strong { font-weight: 600; color: var(--text-dark); }
+.chat-preview .text span {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.chat-preview .time { font-size: 0.75rem; color: var(--text-light); }
+
+/* --- 4. COLUMNA DERECHA (CONVERSACIÓN) --- */
+.column-right {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-light);
+}
+
+/* Cabecera del chat */
+.chat-header {
+  background-color: var(--bg-white);
+  padding: var(--spacing-m) var(--spacing-l);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+.user-info { display: flex; align-items: center; gap: var(--spacing-m); }
+.user-info .icon.big {
+  width: 44px; height: 44px; font-size: 1.5rem;
+  background-color: var(--bg-light); border-radius: 50%; display: grid; place-items: center;
+}
+.user-info strong { font-size: 1.1rem; font-weight: 600; color: var(--primary); }
+.user-info .online { font-size: 0.9rem; color: var(--accent); font-weight: 500; }
+.follow-btn {
+  background-color: var(--bg-white);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.follow-btn:hover { background-color: var(--accent); color: var(--bg-white); }
+
+/* Área de mensajes */
+.messages {
+  flex-grow: 1;
+  padding: var(--spacing-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+  overflow-y: auto;
+}
+.message {
+  padding: 12px 16px;
+  border-radius: var(--border-radius);
+  max-width: 70%;
+  line-height: 1.5;
+}
+.message.left { /* Abogado */
+  align-self: flex-start;
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  border-top-left-radius: 0;
+}
+.message.right { /* Cliente/Usuario */
+  align-self: flex-end;
+  background-color: var(--accent);
+  color: var(--bg-white);
+  border-bottom-right-radius: 0;
+}
+
+/* Barra de entrada de texto */
+.input-bar {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-m) var(--spacing-l);
+  background-color: var(--bg-white);
+  border-top: 1px solid var(--border-color);
+  gap: var(--spacing-m);
+  flex-shrink: 0;
+}
+.input-bar input {
+  flex-grow: 1;
+  padding: 12px 16px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-bar input:focus { border-color: var(--accent); }
+.input-bar .icons { display: flex; align-items: center; gap: var(--spacing-m); }
+.input-bar .icons span, .input-bar .icons a {
+  font-size: 1.25rem;
+  color: var(--text-light);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.input-bar .icons span:hover, .input-bar .icons a:hover { color: var(--accent); }

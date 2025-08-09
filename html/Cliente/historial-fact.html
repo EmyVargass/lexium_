@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial y Facturación</title>
+  <link rel="stylesheet" href="../../css/Cliente/historial-fact.css">
+</head>
+<body>
+  <a href="../Cliente/perfil.html" class="back">← Historial y Facturación</a>
+
+  <div class="tabs-container">
+    <div class="tabs">
+      <button class="tab-button active" onclick="showTab('casos')">Historial de casos</button>
+      <button class="tab-button" onclick="showTab('pagos')">Historial de Pagos</button>
+    </div>
+
+    <div id="casos" class="tab-content active">
+      <table>
+        <thead>
+          <tr>
+            <th>ID Caso</th><th>Asunto</th><th>Abogado</th><th>Fecha Inicio</th><th>Estado</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#124</td><td><strong>Incumplimiento de Contrato</strong></td><td><strong>Ana Torres</strong></td><td><strong>22/07/2024</strong></td><td><strong>Finalizado</strong></td>
+            <td><a href="#" class="view-details-link">Ver Detalles</a></td>
+          </tr>
+          <tr>
+            <td>#123</td><td><strong>Registro de Marca "NovaTech"</strong></td><td><strong>Carlos Vega</strong></td><td><strong>15/07/2024</strong></td><td><strong>En Progreso</strong></td>
+            <td><a href="#" class="view-details-link">Ver Detalles</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="pagos" class="tab-content">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th><th>ID Caso</th><th>Concepto</th><th>Monto</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>22/07/2024</strong></td><td>#124</td><td><strong>Honorarios de Cierre</strong></td><td><strong>$8,500.00</strong></td>
+            <td><a href="#" class="download-receipt-link">Descargar Recibo</a></td>
+          </tr>
+          <tr>
+            <td><strong>15/07/2024</strong></td><td>#123</td><td><strong>Honorarios - Registro de Marca</strong></td><td><strong>$5,800.00</strong></td>
+            <td><a href="#" class="download-receipt-link">Descargar Recibo</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- ===== INICIA EL CÓDIGO DE LOS MODALES OCULTOS ===== -->
+  <!-- ======================================================= -->
+
+  <!-- Modal para Ver Detalles del Caso -->
+  <div class="modal-overlay hidden" id="caseDetailsModal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Detalles del Caso #124</h2>
+        <button type="button" class="close-button">×</button>
+      </header>
+      <div class="modal-body">
+        <p><strong>Asunto:</strong> Incumplimiento de Contrato</p>
+        <p><strong>Abogado Asignado:</strong> Ana Torres</p>
+        <p><strong>Estado Actual:</strong> Finalizado</p>
+        <p>Este caso se centró en la resolución de una disputa contractual y concluyó satisfactoriamente el 22/07/2024.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary close-button">Cerrar</button>
+        <a href="seguimiento.html" class="btn-primary">Ver Seguimiento Completo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para Descargar Recibo -->
+  <div class="modal-overlay hidden" id="downloadModal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Descarga de Recibo</h2>
+        <button type="button" class="close-button">×</button>
+      </header>
+      <p class="modal-text">Tu recibo está listo para ser descargado en formato PDF.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary close-button">Cancelar</button>
+        <a href="#" class="btn-primary">Descargar PDF</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Lógica para las pestañas (Tabs)
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelector(`.tab-button[onclick*="${tabId}"]`).classList.add('active');
+    }
+
+    // --- LÓGICA PARA LOS MODALES ---
+    const viewDetailsLinks = document.querySelectorAll('.view-details-link');
+    const caseDetailsModal = document.getElementById('caseDetailsModal');
+    const downloadLinks = document.querySelectorAll('.download-receipt-link');
+    const downloadModal = document.getElementById('downloadModal');
+    const allCloseButtons = document.querySelectorAll('.close-button');
+
+    function closeAllModals() {
+        caseDetailsModal.classList.add('hidden');
+        downloadModal.classList.add('hidden');
+    }
+
+    viewDetailsLinks.forEach(link => {
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            caseDetailsModal.classList.remove('hidden');
+        });
+    });
+
+    downloadLinks.forEach(link => {
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            downloadModal.classList.remove('hidden');
+        });
+    });
+
+    allCloseButtons.forEach(button => {
+        button.addEventListener('click', closeAllModals);
+    });
+  </script>
+</body>
+</html>

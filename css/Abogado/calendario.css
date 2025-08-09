@@ -1,0 +1,128 @@
+/* ==========================================================================
+   LEXIUM - PANTALLA DE CALENDARIO (ABOGADO) v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reescrito para un calendario profesional, limpio y
+                funcional, alineado con la marca.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  padding: var(--spacing-l);
+  margin: 0;
+}
+
+.container {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* --- 3. HEADER DE PÁGINA --- */
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m);
+  margin-bottom: var(--spacing-l);
+}
+.back-arrow {
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--text-light);
+  transition: color 0.2s ease;
+}
+.back-arrow:hover { color: var(--accent); }
+
+h1 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 1.75rem;
+}
+
+/* --- 4. CONTENEDOR DEL CALENDARIO --- */
+.calendar-table {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Cabecera del mes con navegación */
+.calendar-table h2 {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--primary);
+  text-align: center;
+  margin: 0 0 var(--spacing-l) 0;
+  /* En una implementación real, esto sería más interactivo */
+}
+
+/* --- 5. ESTILOS DE LA TABLA DEL CALENDARIO --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* Asegura que las columnas tengan el mismo ancho */
+}
+
+/* Encabezados (Lun, Mar, etc.) */
+thead th {
+  text-align: center;
+  padding-bottom: var(--spacing-m);
+  font-weight: 600;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+/* Celdas de los días */
+tbody td {
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid var(--border-color);
+  height: 100px; /* Altura fija para las celdas */
+  font-weight: 500;
+  color: var(--text-dark);
+  transition: background-color 0.2s;
+}
+tbody td:hover {
+  background-color: var(--bg-light);
+  cursor: pointer;
+}
+
+/* Celdas vacías (días de otros meses) */
+tbody td:empty {
+  background-color: var(--bg-light);
+  pointer-events: none;
+}
+
+/* Estilo para el día actual (requiere JS para añadir la clase) */
+tbody td.today {
+  background-color: var(--accent);
+  color: var(--bg-white);
+  font-weight: 700;
+}

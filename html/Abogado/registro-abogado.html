@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro Abogado - Lexium</title>
+  <link rel="stylesheet" href="../../css/Abogado/registro-abogado.css" />
+</head>
+<body>
+  <!-- Paso 1: Datos profesionales -->
+  <div class="container" id="paso1">
+    <form id="formPaso1">
+      <h2>Registro de Abogado</h2>
+
+      <label for="nombres">Nombre(s)</label>
+      <input type="text" id="nombres" required />
+
+      <label for="apellidos">Apellidos</label>
+      <input type="text" id="apellidos" required />
+
+      <label for="carrera">Carrera o Profesión</label>
+      <input type="text" id="carrera" list="listaCarreras" required />
+      <datalist id="listaCarreras">
+        <option value="Derecho Penal" />
+        <option value="Derecho Civil" />
+        <option value="Derecho Familiar" />
+        <option value="Derecho Corporativo" />
+        <option value="Derecho Laboral" />
+        <option value="Derecho Fiscal" />
+      </datalist>
+
+      <label for="escuela">Institución Educativa</label>
+      <input type="text" id="escuela" list="listaEscuelas" required />
+      <datalist id="listaEscuelas">
+        <option value="UADY" />
+        <option value="Universidad Marista de Mérida" />
+        <option value="Anáhuac Mayab" />
+        <option value="Universidad Modelo" />
+        <option value="Universidad del Mayab" />
+        <option value="Universidad Autónoma de Yucatán" />
+      </datalist>
+
+      <label for="anio">Año de expedición del título</label>
+      <input type="number" id="anio" min="1950" max="2025" required />
+
+      <label for="cedula">Número de cédula profesional</label>
+      <input
+        type="text"
+        id="cedula"
+        pattern="[0-9]{7}"
+        maxlength="7"
+        required
+        title="Debe ser exactamente 7 números"
+      />
+
+      <button type="submit">Siguiente</button>
+    </form>
+  </div>
+
+  <!-- Paso 2: Finalizar cuenta -->
+  <div class="container hidden" id="paso2">
+    <form id="formPaso2">
+      <h2>Finalizar registro</h2>
+      <p>Crear cuenta como abogado</p>
+
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" required />
+
+      <label for="pass">Contraseña</label>
+      <input type="password" id="pass" required />
+
+      <label for="passConfirm">Confirmar contraseña</label>
+      <input type="password" id="passConfirm" required />
+
+      <div class="terms">
+        <input type="checkbox" id="terminos" required />
+        <label for="terminos">
+          Acepto <a href="#">términos y condiciones de Uso</a>
+        </label>
+      </div>
+
+      <button type="submit">Crear cuenta</button>
+    </form>
+  </div>
+
+  <!-- Paso 3: Registro sin éxito -->
+  <div class="container hidden" id="registroFallido">
+    <h2>Registro sin éxito</h2>
+    <p>Por favor corrige la información.</p>
+    <button id="btnCorregir">Corregir información</button>
+  </div>
+
+  <!-- Paso 4: Verificación -->
+  <div class="container hidden" id="pantallaVerificacion">
+    <h2>Verificando tu cuenta</h2>
+    <p>Hemos enviado un código de 6 dígitos a tu correo</p>
+    <form id="formVerificacion">
+      <input
+        type="text"
+        id="codigo"
+        maxlength="6"
+        pattern="[0-9]{6}"
+        placeholder="------"
+        title="Ingresa 6 dígitos numéricos"
+        required
+      />
+      <br />
+      <button type="submit">Verificar cuenta</button>
+    </form>
+    <p>¿No recibiste el código? <a href="#" id="reenviarCodigo">Reenviar</a></p>
+  </div>
+
+  <!-- Paso 5: Registro exitoso -->
+  <div class="container hidden" id="pantallaExito">
+    <h2>¡Registro exitoso!</h2>
+    <p>Tu cuenta ha sido creada y verificada</p>
+    <a href="inicio-abogado.html" class="btn">Iniciar</a>
+  </div>
+
+  <script src="../../js/Abogado/registro-abogado.js"></script>
+</body>
+</html>

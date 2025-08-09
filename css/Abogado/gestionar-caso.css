@@ -1,0 +1,194 @@
+/* ==========================================================================
+   LEXIUM - PANTALLA DE GESTIÓN DE CASO (ABOGADO) v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reescrito para un dashboard de caso profesional,
+                organizado y alineado con la marca.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-s: 8px;
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  padding: var(--spacing-l);
+  margin: 0;
+}
+
+.container {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* --- 3. HEADER DE PÁGINA --- */
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m);
+  margin-bottom: var(--spacing-l);
+}
+.back-arrow {
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--text-light);
+  transition: color 0.2s ease;
+}
+.back-arrow:hover { color: var(--accent); }
+
+h1 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 1.75rem;
+}
+
+/* --- 4. TARJETA PRINCIPAL DE GESTIÓN DEL CASO --- */
+.case-table {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-l);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* --- 5. ESTILOS DE SECCIONES Y CONTENIDO --- */
+.section {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  color: var(--primary);
+  padding-bottom: var(--spacing-m);
+  margin-bottom: var(--spacing-m);
+  margin-top: var(--spacing-l);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.case-table > .section:first-child {
+  margin-top: 0;
+}
+
+.detail {
+  margin-bottom: var(--spacing-s);
+  color: var(--text-light);
+}
+.detail:first-of-type {
+    margin-top: var(--spacing-m);
+}
+
+.description {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  margin: -8px 0 var(--spacing-m) 0;
+}
+
+/* Lista de documentos */
+.document-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m);
+  padding: var(--spacing-m) 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.document-row:last-child {
+  border-bottom: none;
+}
+.document-row span:first-child {
+  flex-grow: 1;
+  font-weight: 500;
+}
+.document-row span:nth-child(2) {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+/* --- 6. BOTONES DE ACCIÓN --- */
+
+/* Botones dentro de las secciones */
+.action-button, .view-button {
+  background-color: var(--bg-white);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 8px 16px;
+  border-radius: 50px; /* Forma de píldora */
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+.action-button:hover, .view-button:hover {
+  background-color: var(--accent);
+  color: var(--bg-white);
+}
+
+/* Contenedor de botones inferior */
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-m);
+  margin-top: var(--spacing-l);
+}
+.edit-button, .update-button {
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+/* Botón secundario */
+.edit-button {
+  background-color: var(--bg-white);
+  color: var(--text-light);
+  border-color: var(--border-color);
+}
+.edit-button:hover {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+/* Botón primario */
+.update-button {
+  background-color: var(--accent);
+  color: var(--bg-white);
+}
+.update-button:hover { background-color: #00A36B; }
+/* --- 7. ESTILOS PARA INTERACTIVIDAD (MODO EDICIÓN) --- */
+
+/* Estilo para el botón "Editar Campos" cuando está en modo "Cancelar" */
+.edit-button.cancel-mode {
+  background-color: var(--bg-white);
+  color: var(--error);
+  border-color: var(--error);
+}
+.edit-button.cancel-mode:hover {
+  background-color: rgba(229, 57, 53, 0.05); /* Un rojo muy suave al pasar el cursor */
+}
+
+/* Clase de utilidad para ocultar elementos con JavaScript */
+.hidden {
+  display: none;
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Disponibilidad</title>
+  <link rel="stylesheet" href="../../css/Abogado/gestion-disponible.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="../Abogado/perfil-abogado.html" class="back-arrow">←</a>
+      <h1>Gestión de Disponibilidad</h1>
+    </header>
+
+    <div class="schedule-card">
+      <div class="schedule-header">
+        <h3>Horario Laboral Semanal</h3>
+        <p>Activa los días que trabajas y define tus horas de disponibilidad.</p>
+      </div>
+      
+      <form id="scheduleForm">
+        <div class="schedule-row">
+          <label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label>
+          <span class="day-name">Lunes</span>
+          <input type="text" value="9:00 a.m" readonly />
+          <input type="text" value="6:00 p.m" readonly />
+        </div>
+        
+        <div class="schedule-row">
+          <label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label>
+          <span class="day-name">Martes</span>
+          <input type="text" value="9:00 a.m" readonly />
+          <input type="text" value="6:00 p.m" readonly />
+        </div>
+
+        <div class="schedule-row disabled">
+          <label class="toggle-switch"><input type="checkbox"><span class="slider"></span></label>
+          <span class="day-name">Miércoles</span>
+          <input type="text" value="9:00 a.m" readonly disabled />
+          <input type="text" value="6:00 p.m" readonly disabled />
+        </div>
+        
+        <div class="schedule-row">
+          <label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label>
+          <span class="day-name">Jueves</span>
+          <input type="text" value="9:00 a.m" readonly />
+          <input type="text" value="6:00 p.m" readonly />
+        </div>
+
+        <div class="schedule-row">
+          <label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label>
+          <span class="day-name">Viernes</span>
+          <input type="text" value="9:00 a.m" readonly />
+          <input type="text" value="6:00 p.m" readonly />
+        </div>
+
+        <div class="schedule-row">
+          <label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label>
+          <span class="day-name">Sábado</span>
+          <input type="text" value="9:00 a.m" readonly />
+          <input type="text" value="2:00 p.m" readonly />
+        </div>
+        
+        <div class="schedule-row disabled">
+          <label class="toggle-switch"><input type="checkbox"><span class="slider"></span></label>
+          <span class="day-name">Domingo</span>
+          <input type="text" value="9:00 a.m" readonly disabled />
+          <input type="text" value="2:00 p.m" readonly disabled />
+        </div>
+
+        <div class="section-divider">
+          <h3>Días No Laborables</h3>
+          <p>Añade fechas específicas en las que no estarás disponible (vacaciones, festivos, etc).</p>
+        </div>
+        
+        <div class="non-working-list" id="nonWorkingList">
+          <div class="date-tag">16 de Septiembre, 2025 <button type="button" class="remove-tag">×</button></div>
+        </div>
+
+        <div class="non-working-row">
+          <input type="text" id="newDateInput" placeholder="Añadir fecha o rango" />
+          <button type="button" class="add-button" id="addDateBtn">Añadir Fecha</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="button-container">
+      <button class="edit-button">Editar Disponibilidad</button>
+      <button class="save-button hidden">Guardar Cambios</button>
+    </div>
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const editButton = document.querySelector('.edit-button');
+      const saveButton = document.querySelector('.save-button');
+      const formInputs = document.querySelectorAll('#scheduleForm input[type="text"]');
+      const dayToggles = document.querySelectorAll('.toggle-switch input[type="checkbox"]');
+
+      function setFormState(isEditable) {
+        formInputs.forEach(input => {
+          const row = input.closest('.schedule-row');
+          const isRowEnabled = row ? row.querySelector('.toggle-switch input').checked : true;
+          input.readOnly = !isEditable;
+          if (isEditable && isRowEnabled) {
+            input.classList.add('editable');
+          } else {
+            input.classList.remove('editable');
+          }
+        });
+        editButton.classList.toggle('hidden', isEditable);
+        saveButton.classList.toggle('hidden', !isEditable);
+      }
+      
+      editButton.addEventListener('click', () => setFormState(true));
+      saveButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        setFormState(false);
+        alert('Disponibilidad guardada con éxito.');
+      });
+
+      dayToggles.forEach(toggle => {
+        toggle.addEventListener('change', function() {
+          const row = this.closest('.schedule-row');
+          const inputs = row.querySelectorAll('input[type="text"]');
+          row.classList.toggle('disabled', !this.checked);
+          inputs.forEach(input => input.disabled = !this.checked);
+        });
+      });
+
+      const addDateBtn = document.getElementById('addDateBtn');
+      const newDateInput = document.getElementById('newDateInput');
+      const nonWorkingList = document.getElementById('nonWorkingList');
+      addDateBtn.addEventListener('click', () => {
+        const dateText = newDateInput.value.trim();
+        if (dateText) {
+          const newTag = document.createElement('div');
+          newTag.className = 'date-tag';
+          newTag.innerHTML = `${dateText} <button type="button" class="remove-tag">×</button>`;
+          nonWorkingList.appendChild(newTag);
+          newDateInput.value = '';
+        }
+      });
+      nonWorkingList.addEventListener('click', (e) => {
+        if (e.target.classList.contains('remove-tag')) { e.target.parentElement.remove(); }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buscador - Lexium</title>
+  <link rel="stylesheet" href="../../css/Cliente/busqueda.css" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">Le<span style="color: orange;">x</span>ium</div>
+      <nav>
+        <a href="../../html/Cliente/inicio-cliente.html">Inicio</a>
+        <a href="../../html/Cliente/busqueda.html" class="active">Búsqueda</a>
+        <a href="../../html/Cliente/chat.html">Chat</a>
+        <a href="../../html/Cliente/notificaciones.html">Notificaciones</a>
+        <a href="../../html/Cliente/perfil.html">Perfil</a>
+        <a href="../../html/Cliente/index.html">Cerrar sesión</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <h2>Buscador: Abogados Civil</h2>
+      <div class="lawyer-list">
+        <!-- Convertimos los enlaces <a> en <button> para que abran el modal -->
+        <button class="lawyer-card-button">
+          <div class="lawyer">
+            <div class="icon">👤</div>
+            <div><strong>Ana Torres</strong><br /><span>Abogada de familia</span></div>
+          </div>
+        </button>
+        <button class="lawyer-card-button">
+          <div class="lawyer">
+            <div class="icon">👤</div>
+            <div><strong>Ana Torres</strong><br /><span>Abogada de familia</span></div>
+          </div>
+        </button>
+        <button class="lawyer-card-button">
+          <div class="lawyer">
+            <div class="icon">👤</div>
+            <div><strong>Carlos Vega</strong><br /><span>Derecho mercantil</span></div>
+          </div>
+        </button>
+        <button class="lawyer-card-button">
+          <div class="lawyer">
+            <div class="icon">👤</div>
+            <div><strong>Ana Torres</strong><br /><span>Abogada de familia</span></div>
+          </div>
+        </button>
+        <button class="lawyer-card-button">
+          <div class="lawyer">
+            <div class="icon">👤</div>
+            <div><strong>Carlos Vega</strong><br /><span>Derecho mercantil</span></div>
+          </div>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- ===== INICIA EL CÓDIGO DEL MODAL DE VISTA RÁPIDA ===== -->
+  <!-- ======================================================= -->
+  <div class="modal-overlay hidden" id="lawyerProfileModal">
+    <div class="modal-content large">
+      <header class="modal-header">
+        <h2>Perfil del Abogado</h2>
+        <button type="button" class="close-button">×</button>
+      </header>
+      <div class="modal-body">
+        <!-- En una app real, esta info se cargaría dinámicamente -->
+        <h3>Ana Torres ✅</h3>
+        <p class="specialty">Especialista en Derecho de Familia</p>
+        <p class="bio">Abogada con más de 8 años de experiencia dedicada a resolver conflictos familiares con empatía y profesionalismo. Mi objetivo es guiar a mis clientes a través de procesos complejos como divorcios y sucesiones...</p>
+        <a href="perfil-abogado.html" class="btn-primary">Ver Perfil Completo y Contactar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================== -->
+  <!-- ===== INICIA EL SCRIPT DE CONTROL DEL MODAL ===== -->
+  <!-- =============================================== -->
+  <script>
+    const lawyerCardButtons = document.querySelectorAll('.lawyer-card-button');
+    const profileModal = document.getElementById('lawyerProfileModal');
+    const closeButtons = profileModal.querySelectorAll('.close-button');
+
+    function openModal() {
+      profileModal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      profileModal.classList.add('hidden');
+    }
+
+    lawyerCardButtons.forEach(button => {
+      button.addEventListener('click', openModal);
+    });
+
+    closeButtons.forEach(button => {
+      button.addEventListener('click', closeModal);
+    });
+  </script>
+</body>
+</html>

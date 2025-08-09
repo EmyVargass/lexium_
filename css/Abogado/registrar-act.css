@@ -1,0 +1,115 @@
+/* ==========================================================================
+   LEXIUM - PANTALLA DE REGISTRO DE ACTIVIDAD (ABOGADO) v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reescrito para un log de actividad profesional, con una
+                tabla semántica y alineado a la marca.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  padding: var(--spacing-l);
+  margin: 0;
+}
+
+.container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* --- 3. HEADER DE PÁGINA --- */
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m);
+  margin-bottom: var(--spacing-l);
+}
+.back-arrow {
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--text-light);
+  transition: color 0.2s ease;
+}
+.back-arrow:hover { color: var(--accent); }
+
+h1 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 1.75rem;
+}
+
+/* --- 4. CONTENEDOR DE LA TABLA DE ACTIVIDAD --- */
+.activity-container {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-l);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+  overflow-x: auto; /* Permite scroll horizontal en móvil */
+}
+
+/* --- 5. ESTILOS DE TABLA --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px; /* Evita que la tabla se comprima demasiado */
+}
+th, td {
+  padding: var(--spacing-m);
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* Encabezados de la tabla */
+thead th {
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--border-color);
+}
+
+/* Filas del cuerpo de la tabla */
+tbody tr {
+  border-bottom: 1px solid var(--border-color);
+}
+tbody tr:last-child {
+  border-bottom: none;
+}
+tbody td {
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+/* Estilo para la columna principal (Descripción) */
+tbody td:first-child {
+  font-weight: 500;
+  color: var(--text-dark);
+}

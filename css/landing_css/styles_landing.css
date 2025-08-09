@@ -1,0 +1,385 @@
+/* ==========================================================================
+   LEXIUM LANDING PAGE - HOJA DE ESTILOS v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS completamente reescrito para una estética profesional,
+                moderna y alineada con la identidad de marca de Lexium.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN: VARIABLES GLOBALES Y RESET --- */
+:root {
+  /* Paleta de Colores Oficial */
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  --accent-light-bg: rgba(0, 184, 123, 0.08); /* Fondo claro para acentos */
+
+  /* Tipografía */
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  /* Espaciado Sistemático */
+  --spacing-s: 8px;
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  --spacing-section: 96px;
+
+  /* Estilos de Borde y Sombra */
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 4px 12px rgba(13, 27, 42, 0.1);
+  --shadow-accent: 0 4px 15px rgba(0, 184, 123, 0.2);
+}
+
+/* Reseteo Básico */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 100%; /* 1rem = 16px */
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- 2. LAYOUT Y CONTENEDORES --- */
+.container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-m);
+  padding-right: var(--spacing-m);
+}
+
+section {
+  padding-top: var(--spacing-section);
+  padding-bottom: var(--spacing-section);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto var(--spacing-xxl) auto;
+}
+
+/* --- 3. TIPOGRAFÍA --- */
+h1, h2, h3, h4, .logo {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 { font-size: 3.5rem; letter-spacing: -0.02em; margin-bottom: var(--spacing-m); }
+h2 { font-size: 2.5rem; letter-spacing: -0.02em; margin-bottom: var(--spacing-l); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.1rem; }
+
+p {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  max-width: 60ch; /* Mejora la legibilidad */
+}
+
+.section-header p {
+  font-size: 1.125rem;
+}
+
+.subtitle {
+  font-family: var(--font-main);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: var(--spacing-s);
+  display: block;
+}
+
+/* --- 4. COMPONENTES REUTILIZABLES --- */
+
+/* Botones */
+.btn {
+  display: inline-block;
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: var(--border-radius);
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--bg-white);
+  box-shadow: var(--shadow-accent);
+}
+
+.btn-primary:hover {
+  background-color: #00A36B; /* Versión más oscura del acento */
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 184, 123, 0.3);
+}
+
+/* --- 5. ESTILOS POR SECCIÓN DE PÁGINA --- */
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--spacing-m) 0;
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo { font-size: 1.75rem; text-decoration: none; }
+.main-nav { display: flex; gap: var(--spacing-l); }
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.main-nav a:hover { color: var(--accent); }
+
+.header-actions { display: flex; align-items: center; gap: var(--spacing-s); }
+
+.header-actions a {
+  font-weight: 500;
+  color: var(--text-light);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+}
+
+.header-actions a:hover { background-color: var(--bg-light); color: var(--primary); }
+.header-actions .btn-primary { padding: 10px 20px; }
+
+/* Hero Section */
+#hero {
+  text-align: center;
+  padding: var(--spacing-xxl) 0;
+}
+
+#hero h1 { max-width: 800px; margin-left: auto; margin-right: auto; }
+#hero p { max-width: 600px; margin: 0 auto var(--spacing-l) auto; font-size: 1.2rem; }
+
+/* Features Section */
+#features { background-color: var(--bg-light); }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-l);
+}
+
+.feature-card {
+  background-color: var(--bg-white);
+  padding: var(--spacing-l);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.feature-card .icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: var(--spacing-m);
+  border-radius: 50%;
+  background-color: var(--accent-light-bg);
+}
+
+.feature-card .icon svg { width: 28px; height: 28px; color: var(--accent); }
+.feature-card h3 { margin-bottom: var(--spacing-s); color: var(--primary); }
+.feature-card p { font-size: 1rem; }
+
+/* How It Works Section */
+.process-wrapper {
+  display: grid;
+  align-items: center;
+  gap: var(--spacing-xxl);
+  grid-template-columns: 1fr 1fr;
+}
+
+.process-steps { list-style: none; }
+.process-step { display: flex; gap: var(--spacing-l); position: relative; }
+.process-step:not(:last-child) { padding-bottom: var(--spacing-xl); }
+
+.process-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 64px;
+  width: 2px;
+  height: 100%;
+  background: var(--border-color);
+}
+
+.step-icon {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-light);
+  display: grid;
+  place-items: center;
+  transition: all 0.3s ease;
+}
+.step-icon svg { width: 24px; height: 24px; color: var(--text-light); }
+.step-content h4 { margin-bottom: var(--spacing-s); }
+.step-content p { font-size: 1rem; }
+
+.process-step.active .step-icon {
+  border-color: var(--accent);
+  background-color: var(--accent-light-bg);
+}
+.process-step.active .step-icon svg { color: var(--accent); }
+.process-step.active h4 { color: var(--accent); }
+
+.process-media img {
+  width: 100%;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Testimonial Section */
+#testimonial {
+  background-color: var(--primary);
+  color: var(--bg-white);
+  text-align: center;
+}
+#testimonial .container { max-width: 800px; }
+.testimonial-quote {
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: var(--spacing-l);
+  color: var(--bg-white);
+}
+.testimonial-author { display: flex; align-items: center; justify-content: center; gap: var(--spacing-m); }
+.testimonial-author img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  object-fit: cover;
+}
+.author-info { text-align: left; }
+.author-info h4 { color: var(--bg-white); }
+.author-info p { color: rgba(255, 255, 255, 0.7); margin: 0; font-size: 0.9rem; }
+
+/* Final CTA Section */
+#final-cta { background-color: var(--bg-light); text-align: center; }
+#final-cta h2 { max-width: 600px; margin-left: auto; margin-right: auto; }
+#final-cta p { margin: 0 auto var(--spacing-l) auto; }
+
+/* Footer */
+footer {
+  background-color: var(--primary);
+  color: var(--bg-white);
+  padding: var(--spacing-xxl) 0 var(--spacing-l) 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--spacing-l);
+  padding-bottom: var(--spacing-xl);
+}
+.footer-col h4 {
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bg-white);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-m);
+}
+.footer-col p { font-size: 1rem; color: rgba(255, 255, 255, 0.7); }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: var(--spacing-s); }
+.footer-col a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--accent); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: var(--spacing-l);
+  text-align: center;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* --- 6. DISEÑO RESPONSIVO (MOBILE-FIRST) --- */
+
+/* Tablet (hasta 1024px) */
+@media (max-width: 1024px) {
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.2rem; }
+  .footer-grid { grid-template-columns: repeat(3, 1fr); gap: var(--spacing-xl); }
+}
+
+/* Mobile (hasta 768px) */
+@media (max-width: 768px) {
+  body { line-height: 1.5; }
+  :root { --spacing-section: 64px; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+
+  /* Ocultar navegación principal para un futuro menú hamburguesa */
+  .main-nav { display: none; } 
+  .header-actions a:not(.btn) { display: none; }
+
+  .process-wrapper { grid-template-columns: 1fr; }
+  .process-media { margin-top: var(--spacing-xl); }
+
+  .testimonial-author { flex-direction: column; text-align: center; }
+  .author-info { text-align: center; }
+
+  .footer-grid { grid-template-columns: repeat(2, 1fr); text-align: left; }
+}
+
+/* Mobile (hasta 480px) */
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .footer-col p { margin-left: auto; margin-right: auto; }
+}

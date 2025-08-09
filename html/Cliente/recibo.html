@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recibo de Pago</title>
+  <link rel="stylesheet" href="../../css/Cliente/recibo.css">
+</head>
+<body>
+  <!-- He agrupado los botones en un contenedor para un mejor layout -->
+  <div class="page-actions">
+    <a href="../Cliente/realizar-pago.html" class="back">← Regresar</a>
+    <button class="download">Descargar PDF</button>
+  </div>
+
+  <div class="recibo-container">
+    <div class="recibo-box">
+      <h2 class="titulo">Recibo de Pago</h2>
+      <h3 class="folio">REC-456797</h3>
+      <hr>
+      <div class="info">
+        <div class="columna">
+          <p class="bold">Pagado a:</p>
+          <p>Lexium Asesores S.A. de C.V.<br>
+             Av. Reforma 222, CDMX<br>
+             LEX123456ABC</p>
+        </div>
+        <div class="columna">
+          <p class="bold">Cliente:</p>
+          <p>Juan Pérez<br>
+             Calle Falsa 123, MTY, N.L.<br>
+             Fecha de pago: 8 de julio de 2025</p>
+        </div>
+      </div>
+      <div class="tabla">
+        <div class="tabla-header">
+          <span>Descripción</span>
+          <span>Monto</span>
+        </div>
+        <div class="tabla-fila">
+          <span class="bold">Honorarios - Registro de Marca</span>
+          <span class="bold">$5,800.00</span>
+        </div>
+      </div>
+      <hr>
+      <div class="total">
+        <span>Total Pagado:</span> <span class="bold">$5,800.00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- ===== INICIA EL CÓDIGO DEL MODAL PARA DESCARGAR ===== -->
+  <!-- ======================================================== -->
+  <div class="modal-overlay hidden" id="downloadModal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Confirmar Descarga</h2>
+        <button type="button" class="close-button">×</button>
+      </header>
+      <p class="modal-text">Tu recibo de pago está listo para ser descargado en formato PDF.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary close-button">Cancelar</button>
+        <!-- En una app real, este enlace apuntaría al archivo PDF -->
+        <a href="#" class="btn-primary">Descargar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================== -->
+  <!-- ===== INICIA EL SCRIPT DE CONTROL DEL MODAL ===== -->
+  <!-- =============================================== -->
+  <script>
+    const downloadButton = document.querySelector('.download');
+    const downloadModal = document.getElementById('downloadModal');
+    const closeButtons = downloadModal.querySelectorAll('.close-button');
+
+    function openModal() {
+      downloadModal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      downloadModal.classList.add('hidden');
+    }
+
+    downloadButton.addEventListener('click', openModal);
+
+    closeButtons.forEach(button => {
+      button.addEventListener('click', closeModal);
+    });
+  </script>
+
+</body>
+</html>

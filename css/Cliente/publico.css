@@ -1,0 +1,133 @@
+/* ==========================================================================
+   LEXIUM - PÁGINA DE CATEGORÍAS DE ABOGADOS v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reutilizable para listas de abogados, con un diseño
+                profesional y alineado con la marca.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-s: 8px;
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  padding: var(--spacing-l);
+  margin: 0;
+}
+
+.back-link { text-decoration: none; }
+.back {
+  display: block;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto var(--spacing-m) auto;
+  color: var(--text-light);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.back:hover { color: var(--accent); }
+
+/* --- 3. CONTENEDOR PRINCIPAL DE LA CATEGORÍA --- */
+.category-section {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+}
+
+.category-section h2 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 1.75rem;
+  margin: 0;
+}
+.category-section h3 {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  color: var(--text-light);
+  margin: var(--spacing-s) 0 var(--spacing-l) 0;
+  padding-bottom: var(--spacing-l);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* --- 4. LISTA DE ABOGADOS --- */
+.lawyer-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-m) 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.lawyer-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.lawyer-name {
+  flex: 1.5; /* Más espacio para el nombre */
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.specialty {
+  flex: 2; /* Más espacio para la especialidad */
+  color: var(--text-light);
+}
+
+/* Botón "Ver Perfil" */
+.lawyer-item a {
+  flex-shrink: 0; /* Evita que el botón se encoja */
+  background-color: var(--bg-white);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 8px 16px;
+  border-radius: 50px; /* Forma de píldora */
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  margin-left: var(--spacing-m);
+}
+.lawyer-item a:hover {
+  background-color: var(--accent);
+  color: var(--bg-white);
+}
+
+/* --- 5. DISEÑO RESPONSIVO --- */
+@media (max-width: 600px) {
+  .lawyer-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .lawyer-item a {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+}

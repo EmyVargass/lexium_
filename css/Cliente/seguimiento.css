@@ -1,0 +1,159 @@
+/* ==========================================================================
+   LEXIUM - PANTALLA DE SEGUIMIENTO DE CASO (TIMELINE) v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reescrito para transformar la lista de pasos en una
+                línea de tiempo vertical, profesional e intuitiva.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  padding: var(--spacing-l);
+  margin: 0;
+}
+
+.back-link { text-decoration: none; }
+.back {
+  display: block;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto var(--spacing-m) auto;
+  color: var(--text-light);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.back:hover { color: var(--accent); }
+
+/* --- 3. TARJETA PRINCIPAL DEL CASO --- */
+.case-card {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+}
+
+.case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-m);
+}
+.case-header h2 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 1.75rem;
+  margin: 0;
+}
+.status {
+  background-color: rgba(63, 81, 181, 0.1); /* Un azul suave para "En Progreso" */
+  color: #3F51B5;
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.case-id {
+  color: var(--text-light);
+  margin-top: var(--spacing-s);
+  font-size: 0.9rem;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background-color: var(--border-color);
+  margin: var(--spacing-l) 0;
+}
+
+/* --- 4. LÍNEA DE TIEMPO (TIMELINE) --- */
+.step {
+  position: relative;
+  padding-left: 40px; /* Espacio para la línea y el punto */
+  padding-bottom: var(--spacing-xl);
+}
+
+/* La línea vertical de la línea de tiempo */
+.step::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  width: 2px;
+  height: 100%;
+  background-color: var(--border-color);
+}
+.case-card > .step:last-child::before {
+  display: none; /* No mostrar la línea en el último paso */
+}
+
+/* El punto en la línea de tiempo */
+.step::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--bg-white);
+  border: 3px solid var(--border-color); /* Por defecto, es un paso pendiente */
+}
+
+/* Estilo para pasos completados (asumiendo que les añadirías una clase .completed) */
+/* Por ahora, estilizamos los dos primeros como ejemplo */
+.case-card > .step:nth-child(3),
+.case-card > .step:nth-child(4) {
+  /* No se puede aplicar clase .completed, así que se estiliza por orden */
+}
+.case-card > .step:nth-child(3)::after,
+.case-card > .step:nth-child(4)::after {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.step h3 {
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.step p {
+  margin: 4px 0 0 0;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+.step p:first-of-type {
+  font-size: 0.9rem;
+  font-weight: 500;
+}

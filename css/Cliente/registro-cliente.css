@@ -1,0 +1,217 @@
+/* ==========================================================================
+   LEXIUM - PANTALLA DE REGISTRO DE CLIENTE v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reescrito para todo el flujo de registro (formulario,
+                verificación, éxito), alineado con la marca.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  --error: #E53935;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-s: 8px;
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: var(--spacing-l);
+}
+
+.container {
+  background-color: var(--bg-white);
+  max-width: 420px;
+  width: 100%;
+  padding: var(--spacing-l) 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-subtle);
+  border: 1px solid var(--border-color);
+}
+
+/* --- 3. TIPOGRAFÍA Y ESTILOS DE FORMULARIO --- */
+h2 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 1.75rem;
+  margin-bottom: var(--spacing-l);
+  text-align: center;
+}
+p {
+  color: var(--text-light);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin-bottom: var(--spacing-s);
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"] {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: var(--spacing-m);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: var(--bg-light);
+  font-size: 1rem;
+  font-family: var(--font-main);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 184, 123, 0.2);
+}
+
+/* --- 4. COMPONENTES ESPECÍFICOS --- */
+
+/* Checkbox de términos */
+.terms {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-l);
+  font-size: 0.9rem;
+}
+.terms input[type="checkbox"] {
+  margin-right: 10px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.terms label {
+  margin-bottom: 0;
+  color: var(--text-light);
+  font-weight: 400;
+}
+.terms a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.terms a:hover { text-decoration: underline; }
+
+/* Botón principal de acción */
+button[type="submit"], .btn {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--accent);
+  border: none;
+  border-radius: var(--border-radius);
+  color: var(--bg-white);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+button[type="submit"]:hover:not(:disabled), .btn:hover {
+  background-color: #009c68;
+}
+button:disabled {
+  background-color: #a5d6a7;
+  cursor: not-allowed;
+}
+
+/* Separador "o" */
+.separator {
+  text-align: center;
+  margin: var(--spacing-l) 0;
+  color: var(--text-light);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Botones de redes sociales */
+.social-buttons { display: flex; gap: var(--spacing-m); }
+.social-btn {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--bg-white);
+  transition: all 0.2s;
+}
+.social-btn svg { width: 20px; height: 20px; }
+.social-btn.google { color: #444; }
+.social-btn.google:hover { background-color: #F5F5F5; border-color: #DDD; }
+.social-btn.apple { color: #444; }
+.social-btn.apple:hover { background-color: #F5F5F5; border-color: #DDD; }
+
+/* --- 5. PANTALLAS DEL FLUJO DE REGISTRO --- */
+
+/* Pantalla de verificación */
+#pantallaVerificacion p { margin-bottom: var(--spacing-m); }
+#pantallaVerificacion input#codigo {
+  font-size: 1.5rem;
+  letter-spacing: 12px;
+  padding: 10px 15px;
+  width: 220px;
+  text-align: center;
+  margin: 0 auto var(--spacing-l) auto;
+  display: block;
+}
+#pantallaVerificacion a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+#pantallaVerificacion a:hover { text-decoration: underline; }
+
+/* Pantalla de Éxito */
+#pantallaExito p { margin-bottom: var(--spacing-l); }
+
+/* --- ESTILO PARA ENLACES-BOTÓN --- */
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 14px;
+  background-color: var(--accent);
+  color: var(--bg-white);
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.2s ease;
+}
+.btn:hover {
+  background-color: #009c68;
+}

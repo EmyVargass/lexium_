@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestión de Tareas</title>
+  <link rel="stylesheet" href="../../css/Abogado/gestion-tareas.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="inicio-abogado.html" class="back-arrow">←</a>
+      <h1>Gestión de Tareas</h1>
+    </header>
+
+    <div class="task-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Tarea</th>
+            <th>Caso Asociado</th>
+            <th>Prioridad</th>
+            <th>Vence</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Revisar borrador de contrato</td>
+            <td>Carlos Vega<br>(#124)</td>
+            <td>Alta</td>
+            <td>25/07/2024</td>
+            <td><a href="#">Editar</a></td>
+          </tr>
+          <tr>
+            <td>Enviar documentación a juzgado</td>
+            <td>Inmuebles G&G<br>(#120)</td>
+            <td>Media</td>
+            <td>26/07/2024</td>
+            <td><a href="#">Editar</a></td>
+          </tr>
+          <tr>
+            <td>Preparar reunión para juicio</td>
+            <td>NovaTech Inc.<br>(#123)</td>
+            <td>Completa</td>
+            <td>28/07/2024</td>
+            <td><a href="#">Editar</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- ======================================================= -->
+  <!-- ===== INICIA EL CÓDIGO DEL MODAL PARA EDITAR TAREA ===== -->
+  <!-- ======================================================= -->
+  <div class="modal-overlay hidden" id="editTaskModal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Editar Tarea</h2>
+        <button class="close-button">×</button>
+      </header>
+      
+      <form class="modal-form">
+        <label for="taskName">Descripción de la Tarea</label>
+        <input type="text" id="taskName" value="Revisar borrador de contrato">
+
+        <label for="taskPriority">Prioridad</label>
+        <select id="taskPriority">
+          <option value="alta" selected>Alta</option>
+          <option value="media">Media</option>
+          <option value="baja">Baja</option>
+        </select>
+
+        <label for="taskDueDate">Fecha de Vencimiento</label>
+        <input type="date" id="taskDueDate" value="2024-07-25">
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary close-button">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // --- LÓGICA PARA CONTROLAR EL MODAL DE EDICIÓN DE TAREAS ---
+    const editButtons = document.querySelectorAll('tbody td a');
+    const editTaskModal = document.getElementById('editTaskModal');
+    const closeButtons = editTaskModal.querySelectorAll('.close-button');
+
+    function openModal() {
+      editTaskModal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      editTaskModal.classList.add('hidden');
+    }
+
+    editButtons.forEach(button => {
+      button.addEventListener('click', (event) => {
+        event.preventDefault(); // Previene que el enlace navegue
+        openModal();
+      });
+    });
+
+    closeButtons.forEach(button => {
+      button.addEventListener('click', closeModal);
+    });
+  </script>
+</body>
+</html>

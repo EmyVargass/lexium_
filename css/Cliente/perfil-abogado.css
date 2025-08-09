@@ -1,0 +1,200 @@
+/* ==========================================================================
+   LEXIUM - PANTALLA DE PERFIL DE ABOGADO v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reescrito para un perfil de abogado profesional,
+                convincente y alineado con la marca.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  --accent-light-bg: rgba(0, 184, 123, 0.1);
+
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  padding: var(--spacing-l);
+  margin: 0;
+}
+
+.back-link { text-decoration: none; }
+.back {
+  display: block;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto var(--spacing-m) auto;
+  color: var(--text-light);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.back:hover { color: var(--accent); }
+
+.container {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* --- 3. CABECERA DEL PERFIL --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-m);
+  padding-bottom: var(--spacing-l);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--spacing-l);
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m);
+}
+.icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--bg-light);
+  /* En un caso real, aquí iría la imagen del abogado */
+}
+.title div {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Botón principal de contacto */
+.contact {
+  background-color: var(--accent);
+  color: var(--bg-white);
+  padding: 12px 24px;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.contact:hover {
+  background-color: #00A36B;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 184, 123, 0.3);
+}
+
+/* --- 4. SECCIONES DE CONTENIDO --- */
+.cedula {
+  font-weight: 600;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+/* Añadimos el icono de verificación con CSS */
+.cedula::before {
+  content: '✅';
+  margin-right: var(--spacing-s);
+}
+
+.section {
+  margin-top: var(--spacing-xl);
+}
+.section-title {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  color: var(--primary);
+  margin-bottom: var(--spacing-m);
+}
+.description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-light);
+}
+
+/* --- 5. COMPONENTES ESPECÍFICOS --- */
+
+/* Etiquetas de especialidades */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tags span {
+  background-color: var(--accent-light-bg);
+  color: var(--accent);
+  padding: 6px 12px;
+  border-radius: 50px; /* Forma de píldora */
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Tabla de horarios */
+.schedule-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+}
+.schedule-row {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--bg-light);
+  border-radius: var(--border-radius);
+  padding: 12px var(--spacing-m);
+  font-size: 0.95rem;
+}
+.schedule-row span:first-child {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.schedule-row span:not(:first-child) {
+  color: var(--text-light);
+}
+
+/* Pie de página */
+.footer {
+  font-size: 0.9rem;
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-l);
+  border-top: 1px solid var(--border-color);
+  color: var(--text-light);
+}
+.highlight {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* --- 6. DISEÑO RESPONSIVO --- */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-l);
+  }
+  .contact {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat - Lexium</title>
+  <link rel="stylesheet" href="../../css/Cliente/chat.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 📗 COLUMNA IZQUIERDA - MENÚ -->
+    <aside class="column-left">
+      <div class="logo">Le<span style="color: orange;">x</span>ium</div>
+      <nav>
+        <a href="../../html/Cliente/inicio-cliente.html" class="active">Inicio</a>
+        <a href="../../html/Cliente/busqueda.html">Búsqueda</a>
+        <a href="../../html/Cliente/chat.html">Chat</a>
+        <a href="../../html/Cliente/notificaciones.html">Notificaciones</a>
+        <a href="../../html/Cliente/perfil.html">Perfil</a>
+        <a href="../../html/Cliente/index.html">Cerrar sesión</a>
+      </nav>
+    </aside>
+
+    <section class="column-center">
+      <h2>Chat</h2>
+      <div class="chat-preview">
+        <div class="icon">👤</div>
+        <div class="text">
+          <strong>Ana Torres</strong>
+          <span>Perfecto, quedo a la espera...</span>
+        </div>
+        <div class="time">9:00 A.M</div>
+      </div>
+      <div class="chat-preview">
+        <div class="icon">👤</div>
+        <div class="text">
+          <strong>Carlos Vega</strong>
+          <span>¿Podríamos revisar el docume...?</span>
+        </div>
+        <div class="time">10:30 A.M</div>
+      </div>
+      <div class="chat-preview">
+        <div class="icon">👤</div>
+        <div class="text">
+          <strong>Eduardo Ceballos</strong>
+          <span>Entendido, te envío los datos...</span>
+        </div>
+        <div class="time">12:30 A.M</div>
+      </div>
+    </section>
+
+    <section class="column-right">
+      <div class="chat-header">
+        <div class="user-info">
+          <div class="icon big">👤</div>
+          <div>
+            <strong>Ana Torres</strong><br />
+            <span class="online">En línea</span>
+          </div>
+        </div>
+        <a class="follow-btn" href="../Cliente/seguimiento.html">Ver seguimiento</a>
+      </div>
+      <div class="messages">
+        <div class="message left">Hola, soy tu asesora legal. ¿En qué te puedo ayudarte hoy?</div>
+        <div class="message right">Necesito información sobre cómo registrar una marca</div>
+        <div class="message left">¡Claro! Con gusto te ayudo con eso. Para empezar, ¿la marca será para un producto, un servicio o el nombre de una empresa?</div>
+        <div class="message right">Es el nombre de una empresa</div>
+      </div>
+      <div class="input-bar">
+        <input type="text" placeholder="Mensaje..." />
+        <div class="icons">
+          <a href="../Cliente/subir-docs.html" title="Adjuntar">📎</a>
+          <span title="Audio">🎤</span>
+          <span title="Emoji">😊</span>
+          <span title="Imagen">🖼️</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

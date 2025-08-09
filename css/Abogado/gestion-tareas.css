@@ -1,0 +1,191 @@
+/* ==========================================================================
+   LEXIUM - PANTALLA DE GESTIÓN DE TAREAS (ABOGADO) v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reescrito para un gestor de tareas profesional, con
+                indicadores visuales y alineado a la marca.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  --error: #E53935;
+  --warning: #FFA726; /* Naranja/amarillo para prioridad media */
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  padding: var(--spacing-l);
+  margin: 0;
+}
+
+.container {
+  max-width: 1000px; /* Un poco más ancho para la tabla */
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* --- 3. HEADER DE PÁGINA --- */
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m);
+  margin-bottom: var(--spacing-l);
+}
+.back-arrow {
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--text-light);
+  transition: color 0.2s ease;
+}
+.back-arrow:hover { color: var(--accent); }
+
+h1 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 1.75rem;
+}
+
+/* --- 4. CONTENEDOR DE LA TABLA DE TAREAS --- */
+.task-table {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-l);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+  overflow-x: auto; /* Permite scroll horizontal en móvil */
+}
+
+/* --- 5. ESTILOS DE TABLA DE TAREAS --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px; /* Evita que la tabla se comprima demasiado */
+}
+th, td {
+  padding: var(--spacing-m);
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* Encabezados de la tabla */
+thead th {
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--border-color);
+}
+
+/* Filas del cuerpo de la tabla */
+tbody tr {
+  border-bottom: 1px solid var(--border-color);
+}
+tbody tr:last-child {
+  border-bottom: none;
+}
+tbody td {
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+tbody td:first-child { /* La columna de Tarea */
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* Insignias de Prioridad */
+td[data-priority]::before {
+  content: attr(data-priority);
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--bg-white);
+  /* Lógica para añadir clases desde el HTML o JS */
+}
+/* Por ahora, aplicamos estilos genéricos para demostración */
+td:nth-of-type(3)::before {
+    content: 'Alta';
+    background-color: var(--error);
+}
+tr:nth-of-type(2) td:nth-of-type(3)::before {
+    content: 'Media';
+    background-color: var(--warning);
+}
+tr:nth-of-type(3) td:nth-of-type(3)::before {
+    content: 'Completa';
+    background-color: var(--accent);
+}
+
+
+/* Enlaces de acciones */
+tbody td a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+tbody td a:hover {
+  text-decoration: underline;
+}
+/* --- 6. ESTILOS PARA EL MODAL (VENTANA EMERGENTE) --- */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(13, 27, 42, 0.6);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000; opacity: 0; visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay:not(.hidden) { opacity: 1; visibility: visible; }
+.modal-content {
+  background-color: var(--bg-white); padding: var(--spacing-l);
+  border-radius: var(--border-radius); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 100%; max-width: 500px;
+  transform: scale(0.95); transition: transform 0.3s ease;
+}
+.modal-overlay:not(.hidden) .modal-content { transform: scale(1); }
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: var(--spacing-m); margin-bottom: var(--spacing-l);
+  border-bottom: 1px solid var(--border-color);
+}
+.modal-header h2 { font-family: var(--font-title); color: var(--primary); font-size: 1.5rem; }
+.close-button {
+  background: none; border: none; font-size: 2rem;
+  font-weight: 300; color: var(--text-light); cursor: pointer;
+}
+.modal-form label { display: block; margin-bottom: var(--spacing-s); font-weight: 500; }
+.modal-form input, .modal-form select {
+  width: 100%; padding: 12px; border: 1px solid var(--border-color);
+  border-radius: var(--border-radius); margin-bottom: var(--spacing-m); font-size: 1rem;
+}
+.modal-form input:focus, .modal-form select:focus { outline: none; border-color: var(--accent); }
+.modal-actions { display: flex; justify-content: flex-end; gap: var(--spacing-m); margin-top: var(--spacing-l); }
+.modal-actions button {
+  padding: 10px 20px; border-radius: var(--border-radius);
+  border: 1px solid transparent; font-weight: 600; cursor: pointer;
+}
+.btn-primary { background-color: var(--accent); color: var(--bg-white); }
+.btn-secondary { background-color: var(--bg-white); color: var(--text-light); border-color: var(--border-color); }
+.hidden { display: none; }

@@ -1,0 +1,47 @@
+/* ==========================================================================
+   LEXIUM - GESTIÓN DE DISPONIBILIDAD (ABOGADO) v2.4 (Diseño Final)
+   ========================================================================== */
+:root {
+  --primary: #0D1B2A; --accent: #00B87B; --text-dark: #333333; --text-light: #666666;
+  --bg-white: #FFFFFF; --bg-light: #F5F5F5; --border-color: #EAEAEA;
+  --font-main: 'Inter', sans-serif; --font-title: 'Lora', serif;
+  --spacing-s: 8px; --spacing-m: 16px; --spacing-l: 24px; --spacing-xl: 32px;
+  --border-radius: 12px; --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+* { box-sizing: border-box; }
+body { font-family: var(--font-main); background-color: var(--bg-light); color: var(--text-dark); padding: var(--spacing-l); margin: 0; }
+.container { max-width: 800px; width: 100%; margin: 0 auto; }
+header { display: flex; align-items: center; gap: var(--spacing-m); margin-bottom: var(--spacing-l); }
+.back-arrow { font-size: 1.5rem; text-decoration: none; color: var(--text-dark); }
+h1 { font-family: var(--font-title); color: var(--primary); font-size: 1.75rem; }
+.schedule-card { background-color: var(--bg-white); border-radius: var(--border-radius); padding: var(--spacing-xl); border: 1px solid var(--border-color); box-shadow: var(--shadow-soft); }
+.schedule-header h3 { font-family: var(--font-title); font-size: 1.25rem; color: var(--primary); margin-bottom: var(--spacing-s); }
+.schedule-header p { font-size: 0.95rem; color: var(--text-light); margin-bottom: var(--spacing-l); }
+.toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--accent); }
+input:checked + .slider:before { transform: translateX(20px); }
+.schedule-row { display: grid; grid-template-columns: auto 1fr 150px 150px; align-items: center; gap: var(--spacing-m); padding: var(--spacing-s) 0; transition: opacity 0.3s; }
+.schedule-row .day-name { font-weight: 500; }
+.schedule-row input { padding: 10px 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.95rem; text-align: center; font-family: var(--font-main); background-color: var(--bg-light); transition: all 0.2s ease; }
+.schedule-row.disabled { opacity: 0.5; }
+.schedule-row input:disabled { background-color: var(--bg-light); cursor: not-allowed; }
+.section-divider { margin-top: var(--spacing-xl); margin-bottom: var(--spacing-m); padding-top: var(--spacing-l); border-top: 1px solid var(--border-color); }
+.section-divider h3 { font-family: var(--font-title); font-size: 1.25rem; color: var(--primary); }
+.section-divider p { font-size: 0.95rem; color: var(--text-light); margin-top: var(--spacing-s); }
+.non-working-list { display: flex; flex-wrap: wrap; gap: var(--spacing-s); margin-bottom: var(--spacing-m); min-height: 20px; }
+.date-tag { display: flex; align-items: center; background-color: var(--bg-light); border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 50px; font-size: 0.9rem; font-weight: 500; }
+.remove-tag { background: none; border: none; font-size: 1.2rem; color: var(--text-light); cursor: pointer; margin-left: 8px; }
+.non-working-row { display: flex; align-items: center; gap: var(--spacing-m); }
+.non-working-row input { flex-grow: 1; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 0.95rem; }
+.add-button { background-color: var(--bg-white); color: var(--accent); border: 1px solid var(--accent); padding: 10px 20px; border-radius: var(--border-radius); font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+.add-button:hover { background-color: var(--accent); color: var(--bg-white); }
+.button-container { display: flex; justify-content: flex-end; margin-top: var(--spacing-l); gap: var(--spacing-m); }
+.save-button, .edit-button { padding: 12px 24px; border-radius: var(--border-radius); border: none; font-weight: 600; font-size: 1rem; cursor: pointer; }
+.save-button { background-color: var(--accent); color: var(--bg-white); }
+.edit-button { background-color: var(--bg-light); color: var(--text-dark); }
+.editable { background-color: var(--bg-white) !important; cursor: text !important; }
+.editable:focus { outline: none; border-color: var(--accent); }
+.hidden { display: none !important; }

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuevas Solicitudes - Lexium</title>
+  <link rel="stylesheet" href="../../css/Abogado/solicitudes-nuevas.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="../Abogado/inicio-abogado.html" class="back-arrow">←</a>
+      <h1>Nuevas Solicitudes</h1>
+    </header>
+
+    <div class="request-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Solicitante</th><th>Asunto</th><th>Recibido</th><th>Estado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mariana López</td><td>Consulta sobre despido injustificado</td><td>25/07/2024</td>
+            <td><span class="status pending">Pendiente</span></td>
+            <td class="actions">
+              <a href="#" class="btn-accept">Aceptar</a>
+              <a href="#" class="btn-reject">Rechazar</a>
+            </td>
+          </tr>
+          <tr>
+            <td>Constructora Delta</td><td>Revisión de contrato de obra</td><td>24/07/2024</td>
+            <td><span class="status accepted">Aceptado</span></td>
+            <td class="actions"><a href="#" class="btn-view">Ver Caso</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="rejectRequestModal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 class="text-error">Confirmar Rechazo</h2>
+        <button type="button" class="close-button">×</button>
+      </header>
+      <p class="modal-text">¿Estás seguro de que deseas rechazar esta solicitud de cliente? No podrás deshacer esta acción.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary close-button">Cancelar</button>
+        <button type="submit" class="btn-error">Sí, Rechazar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rejectButtons = document.querySelectorAll('.btn-reject');
+    const rejectModal = document.getElementById('rejectRequestModal');
+    const closeButtons = rejectModal.querySelectorAll('.close-button');
+
+    rejectButtons.forEach(button => {
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        rejectModal.classList.remove('hidden');
+      });
+    });
+
+    closeButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        rejectModal.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

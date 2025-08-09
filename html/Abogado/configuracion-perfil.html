@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Perfil Público</title>
+  <link rel="stylesheet" href="../../css/Abogado/configuracion-perfil.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="../Abogado/perfil-abogado.html" class="back-arrow">←</a>
+      <h1>Mi Perfil Público</h1>
+    </header>
+
+    <div class="profile-table">
+      <div class="profile-header">
+        <a href="informacion-personal.html" class="profile-icon">👤</a>
+        <span>Juan Pérez</span>
+        <span>Cédula Profesional: 12345678</span>
+        <button class="edit-button">Editar Perfil</button>
+        <button class="save-button hidden">Guardar Cambios</button>
+      </div>
+      
+      <form id="profileForm">
+        <div class="section">Cambiar foto</div>
+        <div class="section">Nombre Completo</div>
+        <input type="text" value="Juan Perez" readonly />
+        <div class="section">Especialidades</div>
+        <input type="text" value="Derecho Mercantil, Propiedad Intelectual" readonly />
+        <div class="section">Biografía Profesional</div>
+        <textarea readonly>Abogada con más de 10 años de experiencia...</textarea>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- ===== INICIA CÓDIGO DEL MODAL DE ÉXITO ===== -->
+  <!-- ============================================= -->
+  <div class="modal-overlay hidden" id="successModal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>¡Perfil Guardado!</h2>
+        <button type="button" class="close-button">×</button>
+      </header>
+      <p class="modal-text">Los cambios en tu perfil público han sido guardados con éxito.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary close-button">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================== -->
+  <!-- ===== INICIA EL NUEVO SCRIPT DE CONTROL ===== -->
+  <!-- =============================================== -->
+  <script>
+    const editButton = document.querySelector('.edit-button');
+    const saveButton = document.querySelector('.save-button');
+    const formInputs = document.querySelectorAll('#profileForm input, #profileForm textarea');
+    const successModal = document.getElementById('successModal');
+    const closeButtons = successModal.querySelectorAll('.close-button');
+
+    function enableEditMode() {
+      formInputs.forEach(input => { input.readOnly = false; input.classList.add('editable'); });
+      editButton.classList.add('hidden');
+      saveButton.classList.remove('hidden');
+    }
+
+    function saveChanges(event) {
+      event.preventDefault();
+      formInputs.forEach(input => { input.readOnly = true; input.classList.remove('editable'); });
+      editButton.classList.remove('hidden');
+      saveButton.classList.add('hidden');
+      
+      // Muestra el modal de éxito en lugar del alert
+      successModal.classList.remove('hidden');
+    }
+    
+    function closeModal() {
+      successModal.classList.add('hidden');
+    }
+
+    editButton.addEventListener('click', enableEditMode);
+    saveButton.addEventListener('click', saveChanges);
+    closeButtons.forEach(button => button.addEventListener('click', closeModal));
+  </script>
+</body>
+</html>

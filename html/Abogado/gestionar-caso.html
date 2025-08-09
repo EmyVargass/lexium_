@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión del Caso</title>
+  <link rel="stylesheet" href="../../css/Abogado/gestionar-caso.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="../Abogado/chat-abogado.html" class="back-arrow">←</a>
+      <h1>Gestión del Caso</h1>
+    </header>
+
+    <div class="case-table">
+      <div class="section">Seguimiento de Caso</div>
+      <div class="detail">Estado Actual: En Progreso</div>
+      <div class="detail">Siguiente Paso: Revisión de solicitud</div>
+      <div class="section">Generar Propuesta <a href="../Abogado/propuesta.html" class="action-button">Generar Documento</a></div>
+      <div class="description">Genera un documento con los detalles del servicio y el costo para que el cliente lo apruebe.</div>
+      <div class="section">Documentos del Cliente</div>
+      <div class="document-row"><span>Acta_Constitutiva.pdf</span><span>2.1 MB</span><a href="../Abogado/documentos-abogado.html" class="view-button">Ver</a></div>
+      <div class="document-row"><span>Logo_Empresa.jpg</span><span>850 KB</span><a href="../Abogado/documentos-abogado.html" class="view-button">Ver</a></div>
+      <div class="section">Visualizar Pagos</div>
+      <div class="detail">Anticipo de Honorarios: Pagado</div>
+      <div class="detail">Pago de Derechos: Pendiente</div>
+    </div>
+
+    <div class="button-container">
+      <button class="edit-button">Editar Campos</button>
+      <button class="update-button hidden">Actualizar Cambios</button>
+    </div>
+  </div>
+
+  <script>
+    const editButton = document.querySelector('.edit-button');
+    const updateButton = document.querySelector('.update-button');
+    let isEditMode = false;
+    editButton.addEventListener('click', () => {
+      isEditMode = !isEditMode;
+      if (isEditMode) {
+        editButton.textContent = 'Cancelar';
+        editButton.classList.add('cancel-mode');
+        updateButton.classList.remove('hidden');
+        alert('Modo de edición activado.');
+      } else {
+        editButton.textContent = 'Editar Campos';
+        editButton.classList.remove('cancel-mode');
+        updateButton.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

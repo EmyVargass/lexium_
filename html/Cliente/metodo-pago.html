@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Métodos de Pago</title>
+  <link rel="stylesheet" href="../../css/Cliente/metodo-pago.css" />
+</head>
+<body>
+  <a class="back" href="../Cliente/perfil.html">← Métodos de Pago</a>
+
+  <div class="card-container">
+    <h3>Tarjetas Guardadas</h3>
+
+    <div class="card">
+      <div>
+        <strong>Visa</strong> **** **** **** 4242<br />
+        Expira 12/26<br />
+        <span class="default">PREDETERMINADA</span>
+      </div>
+      <button class="eliminar">Eliminar</button>
+    </div>
+
+    <div class="card">
+      <div>
+        <strong>Mastercard</strong> **** **** **** 8910<br />
+        Expira 08/25<br />
+        <a href="#" class="set-default">Establecer como predeterminada</a>
+      </div>
+      <button class="eliminar">Eliminar</button>
+    </div>
+
+    <a class="add-button" href="../Cliente/nueva-tarjeta.html">Añadir nueva tarjeta</a>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- ===== INICIA CÓDIGO DEL MODAL DE BORRADO ===== -->
+  <!-- ============================================= -->
+  <div class="modal-overlay hidden" id="deleteCardModal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 class="text-error">Confirmar Eliminación</h2>
+        <button type="button" class="close-button">×</button>
+      </header>
+      <p class="modal-text">¿Estás seguro de que deseas eliminar este método de pago? Esta acción es permanente.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary close-button">Cancelar</button>
+        <button type="submit" class="btn-error">Sí, Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const deleteButtons = document.querySelectorAll('.eliminar');
+    const deleteModal = document.getElementById('deleteCardModal');
+    const closeButtons = deleteModal.querySelectorAll('.close-button');
+
+    deleteButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        deleteModal.classList.remove('hidden');
+      });
+    });
+
+    closeButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        deleteModal.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

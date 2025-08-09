@@ -1,0 +1,121 @@
+/* ==========================================================================
+   LEXIUM - PANTALLA DE CREACIÓN DE CUENTA / SELECCIÓN DE ROL v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reescrito para una pantalla de selección de rol limpia,
+                moderna y alineada con la identidad de marca.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 4px 12px rgba(13, 27, 42, 0.12);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background-color: var(--bg-white); /* Fondo limpio y profesional */
+  color: var(--text-dark);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: var(--spacing-l);
+}
+
+.container {
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+}
+
+/* --- 3. TIPOGRAFÍA --- */
+h1 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 2.25rem; /* 36px */
+  margin-bottom: var(--spacing-m);
+}
+
+p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-xl);
+}
+
+/* --- 4. TARJETAS DE SELECCIÓN --- */
+.card-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-l);
+  width: 100%;
+  padding: var(--spacing-l);
+  
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-subtle);
+  
+  cursor: pointer;
+  text-align: left;
+  outline: none; /* Quitamos el outline por defecto del botón */
+  
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+  border-color: var(--accent);
+}
+
+/* Icono dentro de la tarjeta */
+.icon {
+  font-size: 2.5rem; /* 40px */
+  color: var(--accent);
+  width: 40px; /* Ancho fijo para alineación */
+  text-align: center;
+}
+
+/* Texto dentro de la tarjeta */
+.card-text h2 {
+  font-family: var(--font-title);
+  font-size: 1.25rem; /* 20px */
+  color: var(--primary);
+  margin: 0;
+}
+
+.card-text p {
+  font-size: 1rem; /* 16px */
+  color: var(--text-light);
+  margin: 4px 0 0 0;
+}
+
+/* El <a> dentro de la tarjeta no necesita ser un enlace funcional visualmente */
+.card-text a {
+  text-decoration: none;
+  color: inherit;
+}

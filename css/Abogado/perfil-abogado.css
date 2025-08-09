@@ -1,0 +1,157 @@
+/* ==========================================================================
+   LEXIUM - PANTALLA DE PERFIL (ABOGADO) v2.1 (Corregido)
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS corregido para que el estilo del logo se aplique
+                correctamente.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 4px 12px rgba(13, 27, 42, 0.12);
+}
+
+/* --- 2. RESET Y ESTILOS BASE --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- 3. BARRA LATERAL (SIDEBAR) --- */
+.sidebar {
+  background-color: var(--primary);
+  width: 260px;
+  padding: var(--spacing-xl) var(--spacing-l);
+  color: var(--bg-white);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+/*
+  AQUÍ ESTÁ LA CORRECCIÓN:
+  Ahora apunta a la clase .logo, que es la estándar en toda la app.
+*/
+.logo {
+  font-family: var(--font-title);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--bg-white);
+  margin-bottom: var(--spacing-xl);
+}
+
+.sidebar nav { display: flex; flex-direction: column; gap: var(--spacing-s); }
+.sidebar nav a {
+  text-decoration: none;
+  color: #aeb4c4;
+  padding: 14px var(--spacing-m);
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.sidebar nav a:hover { color: var(--bg-white); }
+.sidebar nav a.active {
+  background-color: var(--accent);
+  color: var(--bg-white);
+  font-weight: 600;
+}
+
+/* --- 4. CONTENIDO PRINCIPAL --- */
+.content {
+  flex-grow: 1;
+  padding: var(--spacing-xl) 40px;
+  overflow-y: auto;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-l);
+}
+.header h2 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 2.25rem;
+}
+.user-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-color);
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+}
+
+/* --- 5. OPCIONES DE PERFIL (TARJETAS DE NAVEGACIÓN) --- */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+}
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-m);
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-l);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+  border-color: var(--accent);
+}
+
+.card::after {
+  content: '→';
+  font-size: 1.5rem;
+  color: var(--text-light);
+  transition: color 0.2s ease;
+}
+.card:hover::after {
+  color: var(--accent);
+}
+
+.card .title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  line-height: 1.5;
+  margin-top: 4px;
+}

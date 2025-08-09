@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualizador de Documento</title>
+  <link rel="stylesheet" href="../../css/Abogado/documentos-abogado.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="../Abogado/gestionar-caso.html" class="back-arrow">←</a>
+      <h1>Visualizador de Documento</h1>
+    </header>
+
+    <div class="button-container">
+      <button class="download-button">Descargar</button>
+      <button class="approve-button">Aprobar Documentos</button>
+      <button class="reject-button">Rechazar Documentos</button>
+    </div>
+
+    <div class="document-table">
+      <div class="preview-label">Previsualización de: Acta_Constitutiva.pdf</div>
+      <div class="preview-area"></div>
+    </div>
+  </div>
+    <!-- ======================================================= -->
+  <!-- ===== INICIA EL CÓDIGO DEL MODAL PARA APROBACIÓN ===== -->
+  <!-- ======================================================= -->
+  <div class="modal-overlay hidden" id="approveModal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Confirmar Aprobación</h2>
+        <button type="button" class="close-button">×</button>
+      </header>
+      <p class="modal-text">¿Estás seguro de que deseas aprobar este documento? Esta acción notificará al cliente y no se puede deshacer.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary close-button">Cancelar</button>
+        <button type="submit" class="btn-primary">Sí, Aprobar Documento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- ===== INICIA EL CÓDIGO DEL MODAL PARA RECHAZO ===== -->
+  <!-- ===================================================== -->
+  <div class="modal-overlay hidden" id="rejectModal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 class="text-error">Confirmar Rechazo</h2>
+        <button type="button" class="close-button">×</button>
+      </header>
+      <p class="modal-text">¿Estás seguro de que deseas rechazar este documento? Se le pedirá al cliente que suba una nueva versión.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary close-button">Cancelar</button>
+        <button type="submit" class="btn-error">Sí, Rechazar Documento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- ===== INICIA EL CÓDIGO JAVASCRIPT DE CONTROL ===== -->
+  <!-- ===================================================== -->
+  <script>
+    // --- LÓGICA PARA CONTROLAR LOS MODALES DE CONFIRMACIÓN ---
+
+    // 1. Encontrar los elementos en la página
+    const approveButton = document.querySelector('.approve-button');
+    const rejectButton = document.querySelector('.reject-button');
+    const approveModal = document.getElementById('approveModal');
+    const rejectModal = document.getElementById('rejectModal');
+    
+    // Seleccionamos TODOS los botones que pueden cerrar un modal
+    const allCloseButtons = document.querySelectorAll('.close-button');
+
+    // 2. Funciones para abrir los modales
+    function openApproveModal() {
+      approveModal.classList.remove('hidden');
+    }
+    function openRejectModal() {
+      rejectModal.classList.remove('hidden');
+    }
+
+    // 3. Función para cerrar TODOS los modales
+    function closeAllModals() {
+      approveModal.classList.add('hidden');
+      rejectModal.classList.add('hidden');
+    }
+
+    // 4. Asignar los eventos a los botones de acción
+    approveButton.addEventListener('click', openApproveModal);
+    rejectButton.addEventListener('click', openRejectModal);
+
+    // 5. Asignar el evento de cierre a todos los botones de cerrar
+    allCloseButtons.forEach(button => {
+      button.addEventListener('click', closeAllModals);
+    });
+
+    // 6. Opcional: Cerrar el modal si se hace clic en el fondo oscuro
+    approveModal.addEventListener('click', function(event) {
+        if (event.target === approveModal) {
+            closeAllModals();
+        }
+    });
+    rejectModal.addEventListener('click', function(event) {
+        if (event.target === rejectModal) {
+            closeAllModals();
+        }
+    });
+  </script>
+</body>
+</html>

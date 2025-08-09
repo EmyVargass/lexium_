@@ -1,0 +1,189 @@
+/* ==========================================================================
+   LEXIUM - PANTALLA DE INFORMACIÓN PERSONAL v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reescrito para un formulario de configuración de perfil
+                profesional, limpio y alineado con la marca.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-s: 8px;
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+  padding: var(--spacing-l);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --- 3. COMPONENTES DE LA PÁGINA --- */
+
+/* Enlace de "Volver" */
+.back {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  margin-bottom: var(--spacing-l);
+  max-width: 700px;
+  width: 100%;
+}
+.back:hover { color: var(--accent); }
+
+/* Contenedor principal del formulario */
+.form-container {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-l);
+  max-width: 700px;
+  width: 100%;
+  box-shadow: var(--shadow-subtle);
+  border: 1px solid var(--border-color);
+}
+
+/* --- 4. CABECERA DE USUARIO --- */
+.user-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m);
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-l);
+  border-bottom: 1px solid var(--border-color);
+}
+.user-photo img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.user-info {
+  flex-grow: 1;
+}
+.user-info strong {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.user-info a {
+  display: block;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.user-info a:hover { text-decoration: underline; }
+
+/* --- 5. ESTILOS DE FORMULARIO --- */
+form {
+  display: flex;
+  flex-direction: column;
+}
+label {
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-s);
+  margin-top: var(--spacing-m);
+  font-size: 0.9rem;
+}
+input[type="text"], input[type="email"], input[type="password"] {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-light);
+  font-size: 1rem;
+  font-family: var(--font-main);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: var(--bg-white);
+  box-shadow: 0 0 0 3px rgba(0, 184, 123, 0.2);
+}
+
+/* Subtítulo para la sección de seguridad */
+h4 {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--primary);
+  margin-top: var(--spacing-xl);
+  margin-bottom: 0;
+  padding-bottom: var(--spacing-m);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* --- 6. BOTONES DE ACCIÓN --- */
+
+/* Contenedor de botones inferior */
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-m);
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-l);
+  border-top: 1px solid var(--border-color);
+}
+
+/* Estilos compartidos para todos los botones de acción */
+.cancel, .save, .save-top {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Botón secundario (Cancelar) */
+.cancel {
+  background-color: var(--bg-white);
+  color: var(--text-light);
+  border-color: var(--border-color);
+}
+.cancel:hover {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  border-color: #D1D1D1;
+}
+
+/* Botón primario (Guardar Cambios) */
+.save, .save-top {
+  background-color: var(--accent);
+  color: var(--bg-white);
+}
+.save:hover, .save-top:hover {
+  background-color: #00A36B;
+}

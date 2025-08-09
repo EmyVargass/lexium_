@@ -1,0 +1,147 @@
+/* ==========================================================================
+   LEXIUM - PÁGINA DE AYUDA Y SOPORTE v2.0
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS reescrito para una interfaz de ayuda limpia,
+                profesional y alineada con la marca.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN: VARIABLES GLOBALES --- */
+/* Estas variables aseguran la consistencia con la identidad de Lexium */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-s: 8px;
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light); /* Fondo suave y profesional */
+  color: var(--text-dark);
+  line-height: 1.6;
+  padding: var(--spacing-l); /* Espaciado en toda la pantalla */
+  margin: 0;
+}
+
+/* --- 3. COMPONENTES DE LA PÁGINA --- */
+
+/* Enlace de "Volver" */
+.back {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-light);
+  text-decoration: none;
+  margin-bottom: var(--spacing-l);
+  transition: color 0.2s ease;
+}
+
+.back:hover {
+  color: var(--accent);
+}
+
+/* Contenedor principal de las FAQ */
+.faq-container {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+  max-width: 800px; /* Ancho máximo, pero flexible */
+  width: 100%;
+  margin: 0 auto; /* Centrado horizontalmente */
+  box-shadow: var(--shadow-subtle);
+  border: 1px solid var(--border-color); /* Borde sutil en lugar del negro */
+}
+
+.faq-container h2 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 1.75rem; /* 28px */
+  margin-top: 0;
+  margin-bottom: var(--spacing-l);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--spacing-m);
+}
+
+/* Ítem individual de pregunta y respuesta */
+.faq-item {
+  padding: var(--spacing-m) 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Elimina el borde del último elemento para un acabado limpio */
+.faq-item:last-of-type {
+    border-bottom: none;
+    padding-bottom: var(--spacing-xl);
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.faq-item p strong {
+  display: block;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-s);
+  font-size: 1.1rem; /* Pregunta ligeramente más grande */
+}
+
+/* Caja de contacto al final */
+.contact-box {
+  margin-top: var(--spacing-l);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-l);
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+}
+
+.contact-box p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+.contact-box strong {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.contact-box p:first-of-type {
+  margin-bottom: var(--spacing-m); /* Espacio entre los dos párrafos */
+}
+
+/* --- 4. DISEÑO RESPONSIVO --- */
+@media (max-width: 768px) {
+  body {
+    padding: var(--spacing-m);
+  }
+  
+  .faq-container {
+    padding: var(--spacing-l);
+  }
+
+  .faq-container h2 {
+    font-size: 1.5rem; /* 24px */
+  }
+
+  .faq-item p strong {
+    font-size: 1rem;
+  }
+}

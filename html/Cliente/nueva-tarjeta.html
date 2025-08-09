@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Añadir Nueva Tarjeta</title>
+  <link rel="stylesheet" href="../../css/Cliente/nueva-tarjeta.css" />
+</head>
+<body>
+  <a class="back" href="../Cliente/metodo-pago.html">← Añadir Nueva Tarjeta</a>
+
+  <div class="card-form">
+    <p class="card-icons">Dibujos de visa,etc.</p>
+
+    <form>
+      <label for="numero">Número de tarjeta</label>
+      <input type="text" id="numero" placeholder="•••• •••• •••• ••••" />
+
+      <label for="nombre">Nombre en la tarjeta</label>
+      <input type="text" id="nombre" placeholder="Juan Perez" />
+
+      <div class="row">
+        <div>
+          <label for="expira">Expiración</label>
+          <input type="text" id="expira" placeholder="MM / AA" />
+        </div>
+        <div>
+          <label for="cvv">CVV</label>
+          <input type="text" id="cvv" placeholder="•••" />
+        </div>
+      </div>
+
+      <div class="checkbox">
+        <input type="checkbox" id="predeterminado" />
+        <label for="predeterminado"><strong>Establecer como método de pago predeterminado</strong></label>
+      </div>
+
+      <div class="buttons">
+        <a href="../Cliente/metodo-pago.html" class="cancel">Cancelar</a>
+        <a href="../Cliente/metodo-pago.html" type="submit" class="save">Guardar Tarjeta</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

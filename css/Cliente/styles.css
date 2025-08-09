@@ -1,0 +1,157 @@
+/* Colores base */
+:root {
+  --primary-bg: #141937;
+  --button-green: #00AF5D;
+  --text-light: #ffffff;
+}
+
+/* General */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Open Sans', sans-serif;
+  background-color: var(--primary-bg);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Splash Screen */
+#splash-screen {
+  background-color: var(--primary-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+
+#splash-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Ocultar contenido */
+.hidden {
+  display: none;
+}
+
+/* Contenedor principal */
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sección izquierda */
+.left {
+  flex: 1;
+  padding: 40px;
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-bg);
+}
+
+.slogan {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.illustration {
+  max-width: 80%;
+  height: auto;
+}
+
+/* Sección derecha */
+.right {
+  flex: 1;
+  background-color: #ffffff;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 300px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input {
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* Ayuda contraseña */
+.password-help {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.link {
+  color: var(--button-green);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Botón iniciar sesión */
+.login-btn {
+  background-color: var(--button-green);
+  color: white;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+}
+
+/* Registro */
+.register {
+  margin-top: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+#main-content.fade-in {
+  animation: fadeInAll 1s ease-in-out forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInAll {
+  to {
+    opacity: 1;
+  }
+}
+

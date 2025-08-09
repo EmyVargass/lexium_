@@ -1,0 +1,70 @@
+/* ==========================================================================
+   LEXIUM - MI PERFIL PÚBLICO (ABOGADO) v2.2 (con Modal de Éxito)
+   ========================================================================== */
+:root {
+  --primary: #0D1B2A; --accent: #00B87B; --text-dark: #333333; --text-light: #666666;
+  --bg-white: #FFFFFF; --bg-light: #F5F5F5; --border-color: #EAEAEA;
+  --font-main: 'Inter', sans-serif; --font-title: 'Lora', serif;
+  --spacing-s: 8px; --spacing-m: 16px; --spacing-l: 24px; --spacing-xl: 32px;
+  --border-radius: 8px; --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+* { box-sizing: border-box; }
+body { font-family: var(--font-main); background-color: var(--bg-light); color: var(--text-dark); padding: var(--spacing-l); margin: 0; }
+.container { max-width: 800px; width: 100%; margin: 0 auto; }
+header { display: flex; align-items: center; gap: var(--spacing-m); margin-bottom: var(--spacing-l); }
+.back-arrow { font-size: 1.5rem; text-decoration: none; color: var(--text-light); transition: color 0.2s ease; }
+.back-arrow:hover { color: var(--accent); }
+h1 { font-family: var(--font-title); color: var(--primary); font-size: 1.75rem; }
+.profile-table { background-color: var(--bg-white); border-radius: var(--border-radius); padding: var(--spacing-xl); border: 1px solid var(--border-color); box-shadow: var(--shadow-subtle); }
+.profile-header { display: flex; align-items: center; gap: var(--spacing-m); padding-bottom: var(--spacing-l); margin-bottom: var(--spacing-l); border-bottom: 1px solid var(--border-color); }
+.profile-icon { font-size: 2rem; text-decoration: none; color: var(--text-dark); width: 64px; height: 64px; border-radius: 50%; background-color: var(--bg-light); display: grid; place-items: center; flex-shrink: 0; }
+.profile-header span:first-of-type { flex-grow: 1; font-size: 1.2rem; font-weight: 600; }
+.profile-header span:nth-of-type(2) { font-size: 0.9rem; color: var(--text-light); white-space: nowrap; }
+.section { font-weight: 500; color: var(--text-dark); margin-bottom: var(--spacing-s); margin-top: var(--spacing-m); font-size: 0.9rem; }
+input, textarea { width: 100%; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 1rem; font-family: var(--font-main); resize: vertical; transition: all 0.2s ease; }
+input[readonly], textarea[readonly] { background-color: var(--bg-light); cursor: default; }
+input[readonly]:focus, textarea[readonly]:focus { outline: none; }
+textarea { min-height: 120px; }
+.save-button, .edit-button { padding: 10px 20px; border-radius: var(--border-radius); border: 1px solid transparent; font-weight: 600; cursor: pointer; transition: background-color 0.2s; white-space: nowrap; }
+.save-button { background-color: var(--accent); color: var(--bg-white); }
+.save-button:hover { background-color: #00A36B; }
+.edit-button { background-color: var(--bg-white); color: var(--text-dark); border-color: var(--border-color); }
+.edit-button:hover { background-color: var(--bg-light); }
+.editable { background-color: var(--bg-white) !important; cursor: text !important; }
+.editable:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 184, 123, 0.2); }
+.hidden { display: none !important; }
+
+/* --- ESTILOS PARA EL MODAL DE ÉXITO --- */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(13, 27, 42, 0.6);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000; opacity: 0; visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay:not(.hidden) { opacity: 1; visibility: visible; }
+.modal-content {
+  background-color: var(--bg-white); padding: var(--spacing-l);
+  border-radius: var(--border-radius); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 100%; max-width: 450px;
+  transform: scale(0.95); transition: transform 0.3s ease;
+}
+.modal-overlay:not(.hidden) .modal-content { transform: scale(1); }
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: var(--spacing-m); margin-bottom: var(--spacing-l);
+  border-bottom: 1px solid var(--border-color);
+}
+.modal-header h2 { font-family: var(--font-title); color: var(--primary); font-size: 1.5rem; margin: 0; }
+.close-button {
+  background: none; border: none; font-size: 2rem;
+  font-weight: 300; color: var(--text-light); cursor: pointer;
+  line-height: 1;
+}
+.modal-text { margin-bottom: var(--spacing-l); line-height: 1.6; }
+.modal-actions { display: flex; justify-content: flex-end; gap: var(--spacing-m); }
+.btn-primary {
+  padding: 10px 20px; border-radius: var(--border-radius);
+  border: 1px solid transparent; font-weight: 600; cursor: pointer;
+  background-color: var(--accent); color: var(--bg-white);
+}

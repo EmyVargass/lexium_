@@ -1,0 +1,178 @@
+/* ==========================================================================
+   LEXIUM - VISUALIZADOR DE DOCUMENTOS (ABOGADO) v2.1 (con Modales)
+   Autor: Experto Frontend de Lexium
+   Descripción: CSS para la interfaz de revisión de documentos, incluyendo
+                los estilos para los modales de confirmación.
+   ========================================================================== */
+
+/* --- 1. FUNDACIÓN Y VARIABLES GLOBALES --- */
+:root {
+  --primary: #0D1B2A;
+  --accent: #00B87B;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --bg-white: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --border-color: #EAEAEA;
+  --error: #E53935;
+  
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Lora', serif;
+
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius: 8px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. ESTILOS BASE Y LAYOUT --- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  padding: var(--spacing-l);
+  margin: 0;
+}
+
+.container {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* --- 3. HEADER DE PÁGINA --- */
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m);
+  margin-bottom: var(--spacing-l);
+}
+.back-arrow {
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--text-light);
+  transition: color 0.2s ease;
+}
+.back-arrow:hover { color: var(--accent); }
+
+h1 {
+  font-family: var(--font-title);
+  color: var(--primary);
+  font-size: 1.75rem;
+}
+
+/* --- 4. CONTENEDOR DE BOTONES DE ACCIÓN --- */
+.button-container {
+  display: flex;
+  gap: var(--spacing-m);
+  margin-bottom: var(--spacing-l);
+}
+
+/* Estilo base para los botones */
+.download-button, .approve-button, .reject-button {
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Botón Primario (Aprobar) */
+.approve-button {
+  background-color: var(--accent);
+  color: var(--bg-white);
+}
+.approve-button:hover { background-color: #00A36B; }
+
+/* Botón de Advertencia (Rechazar) */
+.reject-button {
+  background-color: var(--bg-white);
+  color: var(--error);
+  border-color: var(--error);
+}
+.reject-button:hover { background-color: rgba(229, 57, 53, 0.05); }
+
+/* Botón Secundario (Descargar) */
+.download-button {
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+  border-color: var(--border-color);
+}
+.download-button:hover { background-color: var(--bg-light); }
+
+/* --- 5. VISUALIZADOR DE DOCUMENTOS --- */
+.document-table {
+  background-color: var(--bg-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-l);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+}
+.preview-label {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: var(--spacing-m);
+}
+.preview-area {
+  width: 100%;
+  min-height: 60vh;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: var(--bg-light);
+}
+
+/* --- 6. DISEÑO RESPONSIVO --- */
+@media (max-width: 600px) {
+  .button-container {
+    flex-direction: column;
+  }
+}
+
+/* --- 7. ESTILOS PARA MODALES DE CONFIRMACIÓN --- */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(13, 27, 42, 0.6);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000; opacity: 0; visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay:not(.hidden) { opacity: 1; visibility: visible; }
+
+.modal-content {
+  background-color: var(--bg-white); padding: var(--spacing-l);
+  border-radius: var(--border-radius); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 100%; max-width: 450px;
+  transform: scale(0.95); transition: transform 0.3s ease;
+}
+.modal-overlay:not(.hidden) .modal-content { transform: scale(1); }
+
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: var(--spacing-m); margin-bottom: var(--spacing-l);
+  border-bottom: 1px solid var(--border-color);
+}
+.modal-header h2 { font-family: var(--font-title); color: var(--primary); font-size: 1.5rem; }
+.modal-header .text-error { color: var(--error); }
+
+.close-button {
+  background: none; border: none; font-size: 2rem;
+  font-weight: 300; color: var(--text-light); cursor: pointer;
+}
+.modal-text { margin-bottom: var(--spacing-l); line-height: 1.6; }
+
+.modal-actions { display: flex; justify-content: flex-end; gap: var(--spacing-m); }
+.modal-actions button {
+  padding: 10px 20px; border-radius: var(--border-radius);
+  border: 1px solid transparent; font-weight: 600; cursor: pointer;
+}
+.btn-primary { background-color: var(--accent); color: var(--bg-white); }
+.btn-secondary { background-color: var(--bg-white); color: var(--text-light); border-color: var(--border-color); }
+.btn-error { background-color: var(--error); color: var(--bg-white); }
+
+.hidden { display: none; }
